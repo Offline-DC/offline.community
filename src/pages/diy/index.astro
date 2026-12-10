@@ -29,11 +29,11 @@ const { data: diyIndex } = await getEntry('diy-index', 'index');
 // content file — so it stays here. Only the text (diyIndex.guideLinkLabels,
 // diyIndex.program) comes from the copy doc.
 const GUIDE_LINK_META = [
-  { number: '01', href: '/diy/gather-participants', color: 'yellow' },
-  { number: '02', href: '/diy/get-dumbphones',       color: 'yellow' },
-  { number: '03', href: '/diy/facilitate-meetups',   color: 'yellow' },
-  { number: '04', href: '/diy/host-an-exhibition',   color: 'yellow' },
-  { number: '05', href: '/resources',                color: 'yellow' },
+  { number: '01', href: '/diy/gather-participants/', color: 'yellow' },
+  { number: '02', href: '/diy/get-dumbphones/',      color: 'yellow' },
+  { number: '03', href: '/diy/facilitate-meetups/',  color: 'yellow' },
+  { number: '04', href: '/diy/host-an-exhibition/',  color: 'yellow' },
+  { number: '05', href: '/resources/',               color: 'yellow' },
 ];
 const guideLinks = GUIDE_LINK_META.map((meta, i) => ({ ...meta, label: diyIndex.guideLinkLabels[i] }));
 
@@ -110,7 +110,7 @@ const program = PROGRAM_META.map((meta, i) => ({ ...meta, ...diyIndex.program[i]
     </section>
 
     <!-- 6. Next -->
-    <NextLink label={diyIndex.nextLinkLabel} href="/diy/gather-participants" />
+    <NextLink label={diyIndex.nextLinkLabel} href="/diy/gather-participants/" />
   </div>
 </BaseLayout>
 

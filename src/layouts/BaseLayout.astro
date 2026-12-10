@@ -30,7 +30,7 @@ const {
 // their page; the current page's own (last) crumb always stays plain text.
 const CRUMB_LINKS: Record<string, string> = {
   'Month Offline': '/',
-  'DIY Guide': '/diy',
+  'DIY Guide': '/diy/',
 };
 
 // Breadcrumb pages separate crumbs with ">" (e.g. "Month Offline > DIY Guide >
@@ -49,6 +49,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const initialDate = `${MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
 const initialTime = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
+// The page's one true address, e.g. https://offline.community/diy/.
+// Astro.url is the address this page is being built for; Astro.site is the
+// `site` from astro.config.mjs. Telling search engines this in a
+// <link rel="canonical"> stops them guessing between /diy, /diy/ and
+// /diy/index.html (they all show the same page).
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
 import '../styles/global.css';
 ---
 
@@ -59,6 +66,7 @@ import '../styles/global.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalURL} />
 
     <!-- Favicon. Lives in public/, so it's served from the site root at
          /favicon.ico. Without this link (and the file) the browser requests
@@ -96,10 +104,10 @@ import '../styles/global.css';
       <div class="ticker font-display">
         <div class="ticker__track">
           <span class="ticker__group">
-            <span class="ticker-date">{initialDate}</span> * <span class="ticker-time">{initialTime}</span> * <a class="ticker__link" href="https://www.offline.community">WWW.OFFLINE.COMMUNITY</a> * ALUMNI COUNTER: 500+ PPL * CITY COUNTER: 15 * JOIN THE CHALLENGE * DITCH THE DOOMSCROLL * LOG OFF AND LINK UP * TOUCH GRASS *
+            <span class="ticker-date">{initialDate}</span> * <span class="ticker-time">{initialTime}</span> * <a class="ticker__link" href="https://offline.community/">WWW.OFFLINE.COMMUNITY</a> * ALUMNI COUNTER: 500+ PPL * CITY COUNTER: 15 * JOIN THE CHALLENGE * DITCH THE DOOMSCROLL * LOG OFF AND LINK UP * TOUCH GRASS *
           </span>
           <span class="ticker__group" aria-hidden="true">
-            <span class="ticker-date">{initialDate}</span> * <span class="ticker-time">{initialTime}</span> * <a class="ticker__link" href="https://www.offline.community" tabindex="-1">WWW.OFFLINE.COMMUNITY</a> * ALUMNI COUNTER: 500+ PPL * CITY COUNTER: 15 * JOIN THE CHALLENGE * DITCH THE DOOMSCROLL * LOG OFF AND LINK UP * TOUCH GRASS *
+            <span class="ticker-date">{initialDate}</span> * <span class="ticker-time">{initialTime}</span> * <a class="ticker__link" href="https://offline.community/" tabindex="-1">WWW.OFFLINE.COMMUNITY</a> * ALUMNI COUNTER: 500+ PPL * CITY COUNTER: 15 * JOIN THE CHALLENGE * DITCH THE DOOMSCROLL * LOG OFF AND LINK UP * TOUCH GRASS *
           </span>
         </div>
       </div>
@@ -125,7 +133,7 @@ import '../styles/global.css';
            calendar in a new tab. -->
       <nav class="nav-bar font-display">
         <a class="nav-bar__link" href="/">Home</a>
-        <a class="nav-bar__link" href="/diy">DIY Guide</a>
+        <a class="nav-bar__link" href="/diy/">DIY Guide</a>
         <a class="nav-bar__link" href="https://luma.com/calendar/cal-xd3qvSDnQeDHWEf" target="_blank" rel="noopener">Q&amp;A</a>
       </nav>
 
