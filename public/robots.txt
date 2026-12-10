@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://offline.community/sitemap-index.xml
