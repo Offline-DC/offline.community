@@ -96,5 +96,9 @@ const Tag = hasLink ? 'a' : 'div';
   .cohort-row__description {
     font-size: var(--size-body);
     margin-top: var(--space-1);
+    /* Keep line breaks typed into the sheet's DESCRIPTION cell (Alt/Cmd+Enter
+       in Google Sheets). pre-line shows each newline as a line break but still
+       collapses extra spaces and wraps long lines as normal. */
+    white-space: pre-line;
   }
 </style>
