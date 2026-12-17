@@ -17,7 +17,7 @@ press:
       href: https://www.theatlantic.com/technology/2026/04/month-offline-smartphone-detox/686911/
 howItWorks:
   sectionLabel: How it works
-  intro: <u>flipping off is better together!</u> the MO challenge is a community of practice for groups of 10–30. participants gather at a local venue, sign a pledge to forgo the use of their smartphone for 30 days, and support the vitality of the neighborhood through their presence + patronage. questions? <a href="mailto:aaron@offline.community?cc=organize@dumb.co">get in touch</a>.
+  intro: <u>flipping off is better together!</u> the MO challenge is a community of practice for groups of 10–30. participants gather at a local venue, sign a pledge to forgo the use of their smartphone for 30 days, and support the vitality of the neighborhood through their presence + patronage. questions? <a href="mailto:aaron@offline.community">get in touch</a>.
   groups:
     - heading: Facilitated IRL meetups
       bullets:
