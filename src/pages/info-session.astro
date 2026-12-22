@@ -12,9 +12,9 @@
 
   Sections, top to bottom (ticker, masthead, footer come from BaseLayout):
     1. Hero      — the M ❀ logo
-    2. Call box  — "CALL 1-844-FLIPOFF" in big outlined type on black with a
-                   pink border; the whole box is a tel: link, so tapping it on
-                   a phone dials
+    2. Call box  — "CALL 1-844-FLIPOFF" in big white type on black, inside a
+                   thick white border; the whole box is a tel: link, so
+                   tapping it on a phone dials
     3. Note      — white card: how the session works
     4. Photos    — the same strip of three polaroids as the Home page
 */
@@ -56,34 +56,26 @@ const TEL = 'tel:+18443547633';
 </BaseLayout>
 
 <style>
-  /* Black box with a thin pink border; big white type with a pink outline.
-     The outline is eight small text-shadows (one per direction) — a trick
-     that works in every browser, unlike CSS text-stroke. */
+  /* Black box inside a thick (10px) white border, big white type. */
   .call-box {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 108px;
+    min-height: 112px;
     padding: var(--space-2);
     background: var(--black);
-    border: 1px solid var(--mo-pink);
+    border: 10px solid var(--white);
     color: var(--white);
-    /* 44px in the design; shrinks on narrow phones so it stays on one line. */
-    font-size: clamp(20px, 7.2vw, 44px);
-    letter-spacing: 0.16em;
+    /* 48px in the design; shrinks on narrow phones so it stays on one line. */
+    font-size: clamp(20px, 7.6vw, 48px);
+    letter-spacing: var(--track-label); /* 0.08em, as in the design */
     white-space: nowrap;
     text-decoration: none;
-    --o: 3px; /* outline thickness */
-    text-shadow:
-      var(--o) 0 0 var(--mo-pink), calc(var(--o) * -1) 0 0 var(--mo-pink),
-      0 var(--o) 0 var(--mo-pink), 0 calc(var(--o) * -1) 0 var(--mo-pink),
-      var(--o) var(--o) 0 var(--mo-pink), calc(var(--o) * -1) var(--o) 0 var(--mo-pink),
-      var(--o) calc(var(--o) * -1) 0 var(--mo-pink), calc(var(--o) * -1) calc(var(--o) * -1) 0 var(--mo-pink);
     transition: background-color 0.15s ease;
   }
   .call-box:hover,
   .call-box:focus-visible {
-    background: color-mix(in srgb, var(--mo-pink) 20%, black);
+    background: color-mix(in srgb, var(--white) 15%, black);
   }
 
   /* The design's card uses a 32px inset (tighter than the site's 48px card
