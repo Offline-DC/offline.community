@@ -1,0 +1,127 @@
+---
+/*
+  Facilitator Info Session — /info-session
+
+  Month Offline's facilitator info sessions happen on the phone: people call
+  1-844-FLIPOFF and press 1 while Aaron is on the line. The Luma event for
+  each session is an "online" event whose meeting link points here, so this
+  is the page registrants land on from Luma's emails.
+
+  Want a different address? Rename this file — Astro turns
+  src/pages/<name>.astro into offline.community/<name>/.
+
+  Sections, top to bottom (ticker, masthead, footer come from BaseLayout):
+    1. Hero      — the M ❀ logo
+    2. Call bar  — cyan bar with "CALL 1-844-FLIPOFF" scrolling across it;
+                   the whole bar is a tel: link, so tapping it on a phone dials
+    3. Note      — white card: how the session works
+    4. Photos    — the same strip of three polaroids as the Home page
+*/
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import { getEntry } from 'astro:content';
+
+// Copy lives in src/content/info-session/info-session.md.
+const { data: page } = await getEntry('info-session', 'info-session');
+
+// tel: links take the number as plain digits with the country code:
+// 1-844-FLIPOFF → 1-844-354-7633 → +18443547633.
+const TEL = 'tel:+18443547633';
+
+// The call bar repeats its label enough times to overflow the 600px column,
+// in two identical groups, so the scroll loops without a visible seam (the
+// same trick as the date/time ticker in BaseLayout).
+const repeats = Array(4).fill(page.callBarLabel).join(' * ') + ' * ';
+---
+
+<BaseLayout title={page.title} masthead={page.masthead}>
+  <div class="sections">
+    <!-- 1. Hero -->
+    <Hero />
+
+    <!-- 2. Call bar (tap to dial) -->
+    <a class="call-bar font-display" href={TEL} aria-label="Call 1-844-FLIPOFF (1-844-354-7633)">
+      <span class="call-bar__track" aria-hidden="true">
+        <span class="call-bar__group">{repeats}</span>
+        <span class="call-bar__group">{repeats}</span>
+      </span>
+    </a>
+
+    <!-- 3. Note. set:html renders the paragraph's <a> tag as a real link; the
+         string comes from a file in this repo, not from visitors. -->
+    <section class="card note">
+      <p class="body" set:html={page.paragraph} />
+    </section>
+
+    <!-- 4. Photos -->
+    <section class="photos">
+      <img src="/images/photo-1.png" alt="Participants at a Month Offline meetup" />
+      <img src="/images/photo-2.png" alt="A Month Offline gathering" />
+      <img src="/images/photo-3.png" alt="A Month Offline exhibition" />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Cyan bar, black display type, one line that scrolls left forever. */
+  .call-bar {
+    display: flex;
+    align-items: center;
+    height: var(--bar-section);
+    background: var(--mo-cyan);
+    color: var(--black);
+    font-size: var(--size-heading);
+    text-decoration: none;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .call-bar:hover,
+  .call-bar:focus-visible {
+    background: color-mix(in srgb, var(--mo-cyan) 80%, white);
+  }
+  .call-bar__track {
+    display: inline-flex;
+    animation: call-bar-scroll 30s linear infinite;
+  }
+  .call-bar__group {
+    flex: none;
+    /* Matches the design's 16px inset before the first word. */
+    padding-left: var(--space-2);
+  }
+  @keyframes call-bar-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  /* People who ask for less motion see the bar standing still. */
+  @media (prefers-reduced-motion: reduce) {
+    .call-bar__track { animation: none; }
+  }
+
+  /* The design's card uses a 32px inset (tighter than the site's 48px card
+     default) and 16px body copy. */
+  .note {
+    padding: 32px;
+  }
+  .note .body {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  @media (max-width: 600px) {
+    .note {
+      padding: 20px;
+    }
+  }
+
+  /* Same photo strip as the Home page. */
+  .photos {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+    margin-top: 32px;
+  }
+  .photos img {
+    flex: 1;
+    width: 0;
+    height: auto;
+  }
+</style>

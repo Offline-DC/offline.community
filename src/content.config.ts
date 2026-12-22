@@ -210,6 +210,18 @@ const bibliography = defineCollection({
   }),
 });
 
+// Facilitator Info Session (/info-session): the page Luma links registrants
+// to. The session happens by phone on 1-844-FLIPOFF.
+const infoSession = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/info-session' }),
+  schema: z.object({
+    title: z.string(),
+    masthead: z.string(),
+    callBarLabel: z.string(),
+    paragraph: htmlString,
+  }),
+});
+
 export const collections = {
   home,
   bibliography,
@@ -219,4 +231,5 @@ export const collections = {
   'diy-facilitate-meetups': diyFacilitateMeetups,
   'diy-host-exhibition': diyHostExhibition,
   resources,
+  'info-session': infoSession,
 };
