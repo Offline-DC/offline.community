@@ -5,7 +5,7 @@ intro:
   tagline: part support group, part happy hour, part classroom
   headline: ditch ur smartphone for 30 days and join a cohort of neighbors for weekly meetups, creative exercises, & mutual encouragement.
   coda: if not now, when?
-  paragraph: ahoy! <u>you've reached offline.community</u> — a directory of Month Offline cohorts and a guide to starting ur own. the very first MO challenge took place in Washington DC in May 2025. since then, over 400 brave souls have entered the flip side with their neighbors. check the directory below to see if there's already a MO cohort in ur city. if not, might u be the one to <a href="https://tally.so/r/RGgD2p" target="_blank" rel="noopener">get it going</a>? ⁕
+  paragraph: ahoy! <u>you've reached offline.community</u> — a directory of Month Offline cohorts and a guide to starting ur own. the very first MO challenge took place in Washington DC in May 2025. since then, over 400 brave souls have entered the flip side with their neighbors. check the directory below to see if there's already a MO cohort in ur city. if not, might u be the one to get it going? ⁕
 press:
   sectionLabel: Extra, extra, Read all about it
   items:
