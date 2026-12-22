@@ -63,18 +63,15 @@ const GROUP_GLYPHS = ['✺', '☎', '❉'];
       <p class="body" set:html={home.intro.paragraph} />
     </section>
 
-    <!-- 2b. Pink "start MO" box → DIY guide, with the info session
-         description. Copy lives in home.md under ctaStart. -->
+    <!-- 2b. Pink "start MO" box → DIY guide. Same words and link as the
+         pink box further down (home.ctaDiy in home.md), placed early so
+         people see it first. -->
     <a class="cta" href="/diy/">
       <div class="cta__head">
-        <span class="font-display"><PixelIcon name="house" />{home.ctaStart.heading}</span>
+        <span class="font-display"><PixelIcon name="house" />{home.ctaDiy.heading}</span>
         <span class="font-display">&gt;&gt;&gt;</span>
       </div>
-      <p class="cta__blurb">{home.ctaStart.paragraph}</p>
-      <ul class="cta__list">
-        {home.ctaStart.bullets.map((b) => <li>⁕ <span set:html={b} /></li>)}
-      </ul>
-      <p class="cta__blurb">{home.ctaStart.signoff}</p>
+      <p class="cta__blurb">{home.ctaDiy.blurb}</p>
     </a>
 
     <!-- 3. Press -->
@@ -281,14 +278,6 @@ const GROUP_GLYPHS = ['✺', '☎', '❉'];
   .cta--notify:hover {
     background: color-mix(in srgb, var(--mo-blue) 80%, white);
   }
-  /* Bullet list inside a CTA box (the pink "start MO" row). */
-  .cta__list {
-    list-style: none;
-    margin: var(--space-1) 0 0;
-    padding: 0;
-    font-size: var(--size-body);
-  }
-
   .cta__head {
     display: flex;
     justify-content: space-between;
