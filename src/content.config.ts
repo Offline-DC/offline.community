@@ -45,6 +45,12 @@ const home = defineCollection({
       pastLabel: z.string(), // text on the "view past cohorts" toggle
     }),
     ctaDiy: z.object({ heading: z.string(), blurb: z.string() }),
+    ctaStart: z.object({
+      heading: z.string(),
+      paragraph: z.string(),
+      bullets: z.array(htmlString),
+      signoff: z.string(),
+    }),
     ctaNotify: z.object({ heading: z.string(), blurb: z.string() }),
   }),
 });

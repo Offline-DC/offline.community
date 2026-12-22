@@ -64,13 +64,18 @@ const GROUP_GLYPHS = ['✺', '☎', '❉'];
     </section>
 
     <!-- 2b. Pink "start MO" row → the organizer interest form (the link that
-         used to sit on "get it going" in the intro paragraph). Same words as
-         the pink DIY-guide CTA further down. -->
-    <a class="cta cta--row" href="https://tally.so/r/RGgD2p" target="_blank" rel="noopener">
+         used to sit on "get it going" in the intro paragraph). Copy lives in
+         home.md under ctaStart. -->
+    <a class="cta" href="https://tally.so/r/RGgD2p" target="_blank" rel="noopener">
       <div class="cta__head">
-        <span class="font-display"><PixelIcon name="house" />{home.ctaDiy.heading}</span>
+        <span class="font-display"><PixelIcon name="house" />{home.ctaStart.heading}</span>
         <span class="font-display">&gt;&gt;&gt;</span>
       </div>
+      <p class="cta__blurb">{home.ctaStart.paragraph}</p>
+      <ul class="cta__list">
+        {home.ctaStart.bullets.map((b) => <li>⁕ <span set:html={b} /></li>)}
+      </ul>
+      <p class="cta__blurb">{home.ctaStart.signoff}</p>
     </a>
 
     <!-- 3. Press -->
@@ -277,14 +282,12 @@ const GROUP_GLYPHS = ['✺', '☎', '❉'];
   .cta--notify:hover {
     background: color-mix(in srgb, var(--mo-blue) 80%, white);
   }
-  /* One-line pink row (no blurb): section-bar height, text centered
-     vertically. */
-  .cta--row {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: var(--bar-section);
-    padding-block: var(--space-1);
+  /* Bullet list inside a CTA box (the pink "start MO" row). */
+  .cta__list {
+    list-style: none;
+    margin: var(--space-1) 0 0;
+    padding: 0;
+    font-size: var(--size-body);
   }
 
   .cta__head {

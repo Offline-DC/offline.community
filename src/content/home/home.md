@@ -41,6 +41,17 @@ locations:
 ctaDiy:
   heading: Start MO in ur neighborhood
   blurb: use the DIY guide to roll ur own cohort
+# The pink one-line row above the press section. `paragraph`, `bullets` and
+# `signoff` are the info session description; bullets may use inline HTML.
+ctaStart:
+  heading: Start MO in ur neighborhood
+  paragraph: So you're interested in starting Month Offline in ur neighborhood! Call 1-844-FLIPOFF to join the info session, learn the ropes, and chat about . . .
+  bullets:
+    - The origin story of MO
+    - Organizing a cohort
+    - Getting dumbphones for ur participants
+    - Any questions u have
+  signoff: Less is MO!
 ctaNotify:
   heading: Get notified when MO comes to town
   blurb: we'll e-mail u when a cohort pops up nearby
