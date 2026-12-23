@@ -1,5 +1,5 @@
 ---
-# Copy for the Facilitator Info Session page (/info-session).
+# Copy for the Facilitator Info Session page (/party-line).
 # Luma's info-session event uses this page as its "meeting link", so
 # registrants land here from Luma's emails.
 #
