@@ -295,6 +295,10 @@ const GROUP_GLYPHS = ['✺', '☎', '❉'];
   .cta__blurb {
     font-size: var(--size-body);
     margin-top: var(--space-1);
+    /* Indent so the blurb lines up with the heading text, not the icon:
+       the icon is 11 pixels × 0.13em wide plus its 0.45em right margin
+       (see PixelIcon.astro). Both are em, so this tracks the text size. */
+    padding-left: calc(11 * 0.13em + 0.45em);
   }
 
   /* "View past cohorts" toggle: black bar with a thin white border. */
