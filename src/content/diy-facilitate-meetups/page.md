@@ -1,6 +1,6 @@
 ---
 title: How to Facilitate Meetups — Month Offline
-masthead: Month Offline > DIY Guide > Facilitation
+masthead: Month Offline > DIY > Facilitation
 sectionLabel: How to facilitate meetups
 subheadings:
   - What should I bring?

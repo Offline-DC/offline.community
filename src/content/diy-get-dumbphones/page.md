@@ -1,6 +1,6 @@
 ---
 title: How to Get Dumbphones — Month Offline
-masthead: Month Offline > DIY Guide > Dumbphones
+masthead: Month Offline > DIY > Dumbphones
 sectionLabel: How to get dumbphones
 subheading1: Why dumb down?
 paragraph1: most of us have learned the hard way that we need more than just self-control, grayscale screens, and private resolutions to reduce our screen time. ppl get the most out of MO when they <u>fully abandon their smartphones</u> for the month.

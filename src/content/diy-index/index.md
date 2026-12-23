@@ -1,6 +1,6 @@
 ---
 title: DIY Guide — Month Offline
-masthead: Month Offline > DIY Guide
+masthead: Month Offline > DIY
 guideLinkLabels:
   - Invite participants
   - Get dumbphones

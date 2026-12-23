@@ -1,6 +1,6 @@
 ---
 title: How to Invite Participants — Month Offline
-masthead: Month Offline > DIY Guide > Participants
+masthead: Month Offline > DIY > Participants
 sectionLabel: How to invite participants
 subheading1: How do I get the word out?
 paragraph1: it's much easier to flip off in community than on ur own. the first step is to <u>find at least one other person who wants to help u bring this to life</u>.

@@ -18,7 +18,7 @@
 #
 # Formatting: `intro` may contain inline HTML (<a href>, <u>, <em>).
 title: Resource Library — Month Offline
-masthead: Month Offline > DIY Guide > Resources
+masthead: Month Offline > DIY > Resources
 sectionLabel: Resource library
 intro: 'Month Offline is all about returning to the tactile, the textured, the handheld -- old school tools that liberate us from the screen. below you''ll find all the paper materials we''ve designed for the challenge. download, print, and gift them to ur participants! for maximum satisfaction, we recommend printing on 65lb cardstock paper. items with a box icon are included in the Facilitator Field Kit that we mail to ppl who come to our <a href="https://tally.so/r/RGgD2p" target="_blank" rel="noopener">facilitation workshop</a>!'
 phases:

@@ -6,7 +6,7 @@
 # Formatting: `paragraph` may contain inline HTML (<u>, <em>, <a href>).
 # The phone number in it is a tel: link so a tap on a phone dials it.
 title: Facilitator Info Session — Month Offline
-masthead: Month Offline > DIY Guide > Info Session
+masthead: Month Offline > DIY > Info Session
 # The big words in the black call box. The whole box dials the number
 # when tapped.
 callBarLabel: CALL 1-844-FLIPOFF

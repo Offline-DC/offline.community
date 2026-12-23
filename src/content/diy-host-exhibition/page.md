@@ -1,6 +1,6 @@
 ---
 title: How to Host a Show & Tell — Month Offline
-masthead: Month Offline > DIY Guide > Show & Tell
+masthead: Month Offline > DIY > Show & Tell
 sectionLabel: How to host a show & tell
 subheadings:
   - What do ppl do with all their new free time?

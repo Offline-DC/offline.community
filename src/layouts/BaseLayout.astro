@@ -16,7 +16,7 @@ interface Props {
   title: string;
   description?: string;
   // The blue masthead bar text. Defaults to the site tagline (Home); other
-  // pages override it, e.g. the DIY guide passes "Month Offline > DIY Guide".
+  // pages override it, e.g. the DIY guide passes "Month Offline > DIY".
   masthead?: string;
 }
 
@@ -30,10 +30,10 @@ const {
 // their page; the current page's own (last) crumb always stays plain text.
 const CRUMB_LINKS: Record<string, string> = {
   'Month Offline': '/',
-  'DIY Guide': '/diy/',
+  'DIY': '/diy/',
 };
 
-// Breadcrumb pages separate crumbs with ">" (e.g. "Month Offline > DIY Guide >
+// Breadcrumb pages separate crumbs with ">" (e.g. "Month Offline > DIY >
 // Participants"). The home page instead uses "*" for its tagline ("Month
 // Offline * Less is MO"), which isn't a breadcrumb — handle that case below.
 const HOME_CRUMB = 'Month Offline';
@@ -128,13 +128,11 @@ import '../styles/global.css';
         <Fragment><a class="masthead__link" href="/">{HOME_CRUMB}</a>{mastheadRest}</Fragment>
       ) : masthead}</h1>
 
-      <!-- Nav bar: three equal-width links on blue, separated by black
-           dividers. Home/DIY Guide are internal; Q&A opens the Luma
-           calendar in a new tab. -->
+      <!-- Nav bar: two equal-width links on blue, separated by black
+           dividers. Home and DIY Guide, both internal. -->
       <nav class="nav-bar font-display">
         <a class="nav-bar__link" href="/">Home</a>
         <a class="nav-bar__link" href="/diy/">DIY Guide</a>
-        <a class="nav-bar__link" href="https://luma.com/calendar/cal-xd3qvSDnQeDHWEf" target="_blank" rel="noopener">Q&amp;A</a>
       </nav>
 
       <!-- Page content goes here. -->
@@ -263,7 +261,7 @@ import '../styles/global.css';
     text-decoration: underline;
   }
 
-  /* Nav bar: three equal-width links on blue, split by 2px black dividers
+  /* Nav bar: two equal-width links on blue, split by 2px black dividers
      (borders on all but the first link, so there's no double-width line). */
   .nav-bar {
     display: flex;
