@@ -67,8 +67,9 @@ const GROUP_GLYPHS = ['✺', '☎', '❉'];
          pink box further down (home.ctaDiy in home.md), placed early so
          people see it first. -->
     <a class="cta" href="/diy/">
+      <span class="cta__icon font-display"><PixelIcon name="house" /></span>
       <div class="cta__head">
-        <span class="font-display"><PixelIcon name="house" />{home.ctaDiy.heading}</span>
+        <span class="font-display">{home.ctaDiy.heading}</span>
         <span class="font-display">&gt;&gt;&gt;</span>
       </div>
       <p class="cta__blurb">{home.ctaDiy.blurb}</p>
@@ -116,8 +117,9 @@ const GROUP_GLYPHS = ['✺', '☎', '❉'];
 
     <!-- 6. CTA → DIY guide -->
     <a class="cta" href="/diy/">
+      <span class="cta__icon font-display"><PixelIcon name="house" /></span>
       <div class="cta__head">
-        <span class="font-display"><PixelIcon name="house" />{home.ctaDiy.heading}</span>
+        <span class="font-display">{home.ctaDiy.heading}</span>
         <span class="font-display">&gt;&gt;&gt;</span>
       </div>
       <p class="cta__blurb">
@@ -127,8 +129,9 @@ const GROUP_GLYPHS = ['✺', '☎', '❉'];
 
     <!-- Blue CTA → get notified when a cohort launches nearby -->
     <a class="cta cta--notify" href="https://tally.so/r/japgd9" target="_blank" rel="noopener">
+      <span class="cta__icon font-display"><PixelIcon name="mail" /></span>
       <div class="cta__head">
-        <span class="font-display"><PixelIcon name="mail" />{home.ctaNotify.heading}</span>
+        <span class="font-display">{home.ctaNotify.heading}</span>
         <span class="font-display">&gt;&gt;&gt;</span>
       </div>
       <p class="cta__blurb">
@@ -278,6 +281,28 @@ const GROUP_GLYPHS = ['✺', '☎', '❉'];
   .cta--notify:hover {
     background: color-mix(in srgb, var(--mo-blue) 80%, white);
   }
+  /* Icon in its own column, so the heading and the blurb under it share
+     one left edge (the blurb's first letter sits right under the heading's
+     first letter). The 1em gap matches the old look: the icon's margin
+     plus the space that used to follow it. */
+  .cta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1em;
+  }
+  .cta__icon {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: var(--size-body);
+  }
+  .cta__icon :global(.pixel-icon) {
+    margin-right: 0;
+  }
+  .cta__head,
+  .cta__blurb {
+    grid-column: 2;
+  }
+
   .cta__head {
     display: flex;
     justify-content: space-between;
@@ -295,10 +320,6 @@ const GROUP_GLYPHS = ['✺', '☎', '❉'];
   .cta__blurb {
     font-size: var(--size-body);
     margin-top: var(--space-1);
-    /* Indent so the blurb lines up with the heading text, not the icon:
-       the icon is 11 pixels × 0.13em wide plus its 0.45em right margin
-       (see PixelIcon.astro). Both are em, so this tracks the text size. */
-    padding-left: calc(11 * 0.13em + 0.45em);
   }
 
   /* "View past cohorts" toggle: black bar with a thin white border. */
