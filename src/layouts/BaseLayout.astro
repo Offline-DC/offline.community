@@ -157,15 +157,21 @@ import '../styles/global.css';
             </svg>
           </a>
         </p>
-        <p><a class="site-footer__link" href="https://seewunder.studio/" target="_blank" rel="noopener">SEE WHAT'S UNDER</a> * <a class="site-footer__link" href="https://dumb.co" target="_blank" rel="noopener">DUMB.CO</a></p>
-        <p>DESIGNED WITH CARE IN WASHINGTON, DC</p>
-        <p class="site-footer__cc">
-          <!-- Creative Commons logo — two C shapes inside a circle -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
-            <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="6"/>
-            <path d="M36.5 33.5c-9.1 0-16.5 7.4-16.5 16.5s7.4 16.5 16.5 16.5c4.5 0 8.5-1.8 11.5-4.7l-4.2-4.2c-1.9 1.9-4.5 3-7.3 3-5.7 0-10.3-4.6-10.3-10.3s4.6-10.3 10.3-10.3c2.8 0 5.4 1.1 7.3 3l4.2-4.2c-3-2.9-7-4.3-11.5-4.3zm27 0c-9.1 0-16.5 7.4-16.5 16.5s7.4 16.5 16.5 16.5c4.5 0 8.5-1.8 11.5-4.7l-4.2-4.2c-1.9 1.9-4.5 3-7.3 3-5.7 0-10.3-4.6-10.3-10.3s4.6-10.3 10.3-10.3c2.8 0 5.4 1.1 7.3 3l4.2-4.2c-3-2.9-7-4.3-11.5-4.3z" fill="currentColor"/>
-          </svg>
-          <a class="site-footer__link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CREATIVE COMMONS BY-SA 4.0. MMXXVI.</a>
+        <!-- Credits paragraph. Links here stay underlined (as in the mockup)
+             so they read as links inside running text. -->
+        <p class="site-footer__credits">
+          Month Offline is an attention field trip designed by
+          <a class="site-footer__link site-footer__link--inline" href="https://seewunder.studio/" target="_blank" rel="noopener">See What's Under</a>,
+          in friendship with Grant Besner &amp; Danny Hogenkamp. Dumbphones by
+          <a class="site-footer__link site-footer__link--inline" href="https://dumb.co" target="_blank" rel="noopener">dumb.co</a>.
+          Offline Pledge adapted from Brett Robinson's Declaration of Digital
+          Independence. With additional support from
+          <a class="site-footer__link site-footer__link--inline" href="https://www.porticus.com/" target="_blank" rel="noopener">Porticus Foundation</a>.
+        </p>
+        <p>
+          Licensed under
+          <a class="site-footer__link site-footer__link--inline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+          Washington, DC. MMXXVI. LESS IS MO.
         </p>
       </footer>
     </div>
@@ -315,9 +321,26 @@ import '../styles/global.css';
   .site-footer {
     font-size: var(--size-footer);
     text-align: center;
-    padding: var(--space-4) var(--space-2);
+    /* No top padding: the 156px margin is the whole gap between the
+       content above (e.g. the Home page photos) and the pinwheel.
+       32px of padding keeps the last line off the bottom of the page.
+       No side padding: the text runs the full 600px column, same as the body. */
+    padding: 0 0 32px;
     line-height: var(--leading-display);
-    margin-top: 64px;
+    margin-top: 156px;
+    /* Workbench's "Close" style (SCAN 0) instead of the site's usual
+       "Touching" look (SCAN 21), and mixed case as in the mockup
+       (.font-display would otherwise make everything uppercase). */
+    font-variation-settings: 'BLED' 0, 'SCAN' 0;
+    text-transform: none;
+  }
+  /* On phones the column is the whole screen width, so give the footer text
+     a small inset there to keep it off the screen edges. */
+  @media (max-width: 600px) {
+    .site-footer {
+      padding-left: var(--space-2);
+      padding-right: var(--space-2);
+    }
   }
   .site-footer__link {
     color: inherit;
@@ -343,10 +366,12 @@ import '../styles/global.css';
     height: 1em;
   }
 
-  .site-footer__cc {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+  /* Links inside the credit lines are always underlined, like the mockup. */
+  .site-footer__link--inline {
+    text-decoration: underline;
+  }
+  /* Space between the credits paragraph and the license line. */
+  .site-footer__credits {
+    margin-bottom: var(--space-2);
   }
 </style>
