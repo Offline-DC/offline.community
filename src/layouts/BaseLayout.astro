@@ -119,9 +119,11 @@ import '../styles/global.css';
         crumbs.map((crumb, i) => (
           <Fragment>
             {i > 0 && ' > '}
-            {CRUMB_LINKS[crumb] && i < crumbs.length - 1
+            {/* Each crumb is kept whole (no break inside it), so on a narrow
+                 phone a long trail wraps between crumbs, never mid-word. */}
+            <span class="masthead__crumb">{CRUMB_LINKS[crumb] && i < crumbs.length - 1
               ? <a class="masthead__link" href={CRUMB_LINKS[crumb]}>{crumb}</a>
-              : crumb}
+              : crumb}</span>
           </Fragment>
         ))
       ) : mastheadRest !== null ? (
@@ -246,8 +248,15 @@ import '../styles/global.css';
     color: var(--black);
     font-size: var(--size-heading);
     text-align: center;
-    height: var(--bar-section);
-    line-height: var(--bar-section); /* vertically center the single line */
+    /* One line is 48px tall (24px type x 1.4 line-height + 7.2px above and
+       below). A long breadcrumb that doesn't fit on a narrow phone wraps to a
+       second line and the bar grows to fit, instead of spilling over the
+       nav bar below. */
+    line-height: var(--leading-display);
+    padding: calc((var(--bar-section) - 1em * 1.4) / 2) var(--space-2);
+  }
+  .masthead__crumb {
+    white-space: nowrap;
   }
 
   /* Breadcrumb links in the masthead — look like the surrounding text,
