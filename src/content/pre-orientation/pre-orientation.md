@@ -7,9 +7,9 @@
 # indented script block; lines wrapped in <em> read as notes to the organizer.
 title: Pre-Orientation Cold Calls — Month Offline
 masthead: Month Offline > DIY > Pre-Orientation
-sectionLabel: 'Ring ring: pre-orientation cold calls'
+sectionLabel: 'Pre-orientation cold calls'
 intro:
-  - 'Sometimes ppl get cold feet after signing up for Month Offline. We’ve found it’s helpful to chat with participants on the phone before the orientation meetup, so they know there’s a Real Person behind the scenes and can ask about anything that’s on their mind. Here’s how the conversations usually go:'
+  - 'Ring ring: Sometimes ppl get cold feet after signing up for Month Offline. We’ve found it’s helpful to chat with participants on the phone before the orientation meetup, so they know there’s a Real Person behind the scenes and can ask about anything that’s on their mind. Here’s how the conversations usually go:'
 script:
   - 'Hey, this is Aaron from Month Offline. I’m just calling to introduce myself, ask a few pre-orientation questions, and see if there’s anything you need …'
   - 'Is now a good time to talk for 10 min?'
