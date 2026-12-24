@@ -18,6 +18,6 @@ script:
   - 'What are you hoping to take away from the challenge? Any expectations?'
   - 'Do you have any big concerns going into it?'
   - 'Do you have a creative practice or hobby that you want to develop in your offtime?'
-  - 'Confirming you’re available on Thursday evenings?'
+  - 'Confirming you’re available on [your weekly date &amp; time]?'
   - 'Any questions for me?'
 ---
