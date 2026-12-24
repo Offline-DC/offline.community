@@ -1,0 +1,77 @@
+---
+/*
+  Pre-Orientation Cold Calls — /pre-orientation
+
+  A call script for new organizers: the questions to ask participants when
+  they phone them before the orientation meetup. Not linked from the nav;
+  share the address directly.
+
+  Sections, top to bottom (ticker, masthead, footer come from BaseLayout):
+    1. Hero     — the M ❀ logo
+    2. Heading  — cyan "* RING RING: PRE-ORIENTATION COLD CALLS" bar
+    3. Card     — white box: the intro, then the script, one line each,
+                  indented behind a blue rule
+    4. Photos   — the same strip of three polaroids as the Home page
+*/
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { getEntry } from 'astro:content';
+
+// Copy lives in src/content/pre-orientation/pre-orientation.md.
+const { data: page } = await getEntry('pre-orientation', 'pre-orientation');
+---
+
+<BaseLayout title={page.title} masthead={page.masthead}>
+  <div class="sections">
+    <!-- 1. Hero -->
+    <Hero />
+
+    <!-- 2. Heading -->
+    <SectionHeader label={page.sectionLabel} color="cyan" />
+
+    <!-- 3. Card. set:html lets the copy carry <em>/<u>/<a>; the strings come
+         from a file in this repo, not from visitors. -->
+    <section class="card">
+      {page.intro.map((paragraph) => <p class="body" set:html={paragraph} />)}
+      <div class="script">
+        {page.script.map((line) => <p class="body" set:html={line} />)}
+      </div>
+    </section>
+
+    <!-- 4. Photos -->
+    <section class="photos">
+      <img src="/images/photo-1.png" alt="Participants at a Month Offline meetup" />
+      <img src="/images/photo-2.png" alt="A Month Offline gathering" />
+      <img src="/images/photo-3.png" alt="A Month Offline exhibition" />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Space between paragraphs, same as the DIY pages. */
+  .body + .body {
+    margin-top: var(--space-2);
+  }
+
+  /* The call script: set in from the left behind a thick blue rule so it
+     reads as "what you say on the phone", apart from the intro above. */
+  .script {
+    margin-top: var(--space-3);
+    padding-left: var(--space-2);
+    border-left: 4px solid var(--mo-blue);
+  }
+
+  /* Same photo strip as the Home page. */
+  .photos {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+    margin-top: 32px;
+  }
+  .photos img {
+    flex: 1;
+    width: 0;
+    height: auto;
+  }
+</style>

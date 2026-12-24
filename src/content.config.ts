@@ -222,6 +222,19 @@ const infoSession = defineCollection({
   }),
 });
 
+// Pre-Orientation (/pre-orientation): the call script organizers use to
+// phone their participants before the orientation meetup.
+const preOrientation = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/pre-orientation' }),
+  schema: z.object({
+    title: z.string(),
+    masthead: z.string(),
+    sectionLabel: z.string(),
+    intro: z.array(htmlString),
+    script: z.array(htmlString),
+  }),
+});
+
 export const collections = {
   home,
   bibliography,
@@ -232,4 +245,5 @@ export const collections = {
   'diy-host-exhibition': diyHostExhibition,
   resources,
   'info-session': infoSession,
+  'pre-orientation': preOrientation,
 };
