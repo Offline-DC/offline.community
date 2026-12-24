@@ -15,6 +15,9 @@ press:
     - headline: The flip-phone cleanse
       outlet: The Atlantic
       href: https://www.theatlantic.com/technology/2026/04/month-offline-smartphone-detox/686911/
+    - headline: "I Used a Dumbphone for a Month—Here’s What It Taught Me About Being Present"
+      outlet: Good Housekeeping
+      href: https://www.goodhousekeeping.com/relationships/a74232664/dumb-phone-month-offline/
 howItWorks:
   sectionLabel: How it works
   intro: <u>flipping off is better together!</u> the MO challenge is a community of practice for groups of 10–30. participants gather at a local venue, sign a pledge to forgo the use of their smartphone for 30 days, and support the vitality of the neighborhood through their presence + patronage. questions? <a href="mailto:aaron@offline.community">get in touch</a>.
