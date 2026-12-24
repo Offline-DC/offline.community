@@ -15,7 +15,7 @@ press:
     - headline: The flip-phone cleanse
       outlet: The Atlantic
       href: https://www.theatlantic.com/technology/2026/04/month-offline-smartphone-detox/686911/
-    - headline: "I Used a Dumbphone for a Month—Here’s What It Taught Me About Being Present"
+    - headline: "Here’s what I learned from a month without my smartphone"
       outlet: Good Housekeeping
       href: https://www.goodhousekeeping.com/relationships/a74232664/dumb-phone-month-offline/
 howItWorks:
